@@ -83,7 +83,7 @@ Optional extras (`faiss`, `openai`) are not installed in CI. `.env.example` has 
 - No result here is a claim about a production RAG service, latency, or user preference.
 - I do not treat simulated Helion numbers as empirical measurements.
 
-## Open questions
+## Remaining retrieval-metric bounds
 
 nDCG is binary at document id; graded near-duplicates are not labelled.
 Whitespace token budgets are not a model tokenizer. `HashingEmbedder` is not
