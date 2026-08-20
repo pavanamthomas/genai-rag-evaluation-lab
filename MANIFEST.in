@@ -1,0 +1,3 @@
+recursive-include data *
+include LICENSE README.md CITATION.cff ROADMAP.md CONTRIBUTING.md FLAGSHIP_RAG_FAILURE_ANALYSIS.md
+recursive-include docs *
