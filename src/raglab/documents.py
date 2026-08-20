@@ -8,7 +8,7 @@ Assumptions
     JSON Lines. The corpus is generated here and released as CC0.
 Why this method
     Files on disk are reviewable. A loader that only constructs strings
-    in RAM would hide the gold labels from a recruiter opening the repo.
+    in RAM would hide the gold labels from anyone inspecting the files.
 Alternative
     Embed the corpus in Python modules. That couples text edits to code
     review and makes diff noise worse.
