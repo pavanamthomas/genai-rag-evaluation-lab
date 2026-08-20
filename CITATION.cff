@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+title: genai-rag-evaluation-lab
+authors:
+  - family-names: Thomas
+    given-names: Pavanam
+    email: thomaspavanam@gmail.com
+license: MIT
+repository-code: https://github.com/pavanamthomas/genai-rag-evaluation-lab
+url: https://github.com/pavanamthomas/genai-rag-evaluation-lab
+abstract: >
+  A RAG evaluation laboratory that separates retrieval failures from
+  generation failures. Retrieval is exact cosine search over hashing
+  embeddings in NumPy. Generation is extractive and may abstain.
+  Metrics are not collapsed into one score. The corpus is a synthetic
+  Helion assay protocol written for this repository.
+keywords:
+  - retrieval-augmented generation
+  - information retrieval
+  - evaluation
+  - faithfulness
+  - abstention
+  - vector search
+version: 0.1.0
+date-released: "2026-08-20"
