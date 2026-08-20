@@ -6,7 +6,8 @@ on the synthetic Helion corpus with hashing embeddings. They are also
 written to `outputs/tables/flagship_trace.json`. They are not a
 commercial-model evaluation.
 
-**Problem → formalization → assumptions → computation → validation → interpretation → limitations.**
+The trace names the stage where trust first breaks: retrieval, packing, or
+generation. Ranking scores are kept separate from answer flags.
 
 ## The question
 

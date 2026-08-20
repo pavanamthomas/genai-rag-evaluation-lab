@@ -1,6 +1,7 @@
 # Evaluation protocol
 
-**Problem → formalization → assumptions → computation → validation → interpretation → limitations.**
+Retrieval metrics and answer flags are computed on different objects and
+are not collapsed.
 
 ## Unit of evaluation
 
