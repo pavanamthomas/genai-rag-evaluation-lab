@@ -1,7 +1,6 @@
 # Data policy
 
-This repository is a RAG evaluation laboratory. It does not ship observational
-clinical data, vendor inserts, or scraped web pages.
+No observational clinical notes and no scraped pages. The Helion titer corpus is synthetic; I wrote the files for ranking and generation checks.
 
 ## What is used
 
@@ -24,9 +23,7 @@ how a commercial embedding model would rank a real corpus.
 
 ## Regeneration
 
-Figures and tables under `outputs/` are disposable. They are written by
-`python scripts/run_all.py` and are ignored by git except for `.gitkeep`
-placeholders. A clean clone plus the commands in the README regenerates them.
+Ranking tables and figures under `outputs/` are rebuilt by `python scripts/run_all.py`. They are gitignored except `.gitkeep`.
 
 ## Secrets
 
