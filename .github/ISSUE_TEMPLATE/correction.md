@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Earliest-failure correction
+about: A fluent answer whose first broken stage was mislabelled
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## What the answer string got wrong
 
-## Diagnostic or counterexample
+## Ranking / packed-context / extractive diagnostic
 
-## Correction (estimator, specification, or interpretation)
+## Corrected earliest-failure label
 
-## What remains unknown
+## What remains unknown for a learned dense retriever

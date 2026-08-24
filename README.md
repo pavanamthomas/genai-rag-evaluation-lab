@@ -4,11 +4,11 @@
 
 How can retrieval, context-construction, and generation failures be separated, measured, reproduced, and diagnosed in a RAG system?
 
-This repository is a RAG evaluation laboratory. It is not a hosted chatbot and it is not a framework wrapper. Documents are chunked, mapped to reproducible hashing vectors, searched by exact cosine in NumPy, packed under a token budget, and answered extractively. Retrieval metrics and answer-level flags remain separate objects.
+Not a hosted chatbot and not a framework wrapper. Documents are chunked, mapped to reproducible hashing vectors, searched by exact cosine in NumPy, packed under a token budget, and answered extractively. Retrieval metrics and answer-level flags remain separate objects.
 
 A second exact retrieval engine now runs in CI: FAISS `IndexFlatIP` is compared against the NumPy implementation after the same L2 normalisation. That check is deliberately about implementation parity. It is not an approximate-index benchmark and it is not a production vector-database claim.
 
-Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
+Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
 
 A high Precision@k does not license a generated number. A returned neighbour is only one stage in the evidence path.
 

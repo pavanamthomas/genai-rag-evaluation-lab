@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: RAG bound
+about: A retrieval or generation claim this offline pipeline does not support
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Stage (retrieval / context / generation) that is out of reach
 
-## Why this is a bound rather than a bug
+## Why Precision@k or FAISS parity is not enough
 
-## What would be required to go further
+## Fixture that already shows the bound
 
-## Related tests or notes
+## What a green CI run does not license about hosted RAG

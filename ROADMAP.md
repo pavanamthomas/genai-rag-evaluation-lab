@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Retrieval/context/generation limits remaining after FAISS-NumPy parity landed in CI (August 2026).
 
 ## In scope now
 

@@ -1,20 +1,9 @@
-# Laboratory process
+# How this lab records work
 
-Work is recorded in this order:
+RAG claims here split into ranking, packed context, and the extractive answer. Write which of those three failed before changing code.
 
-1. A failure, limitation, or identification question is written down
-   (GitHub issue and, when it is part of the teaching design,
-   `docs/failures_and_corrections.md`).
-2. If the claim is numerical, a test is added that would fail if the
-   claim were reversed.
-3. Code or documentation changes in a commit that states the reason, not
-   the file list.
-4. CI on `main` must pass. Passing CI means the laboratory still runs
-   under the documented commands, offline. It is not evidence about a
-   production RAG stack.
+If the claim is numerical, add a test that would fail if Precision@k were treated as answer quality, or if FAISS `IndexFlatIP` drifted from L2-normalised NumPy cosine. CI on `main` installs the FAISS extra and runs that parity check. Passing CI means the offline pipeline still runs. It is not a hosted RAG service and not a vector-database benchmark.
 
-The public queue is GitHub Issues. The bound on that queue is `ROADMAP.md`.
+The flagship incubation trace uses the NumPy retriever. FAISS is the second exact engine in CI, not the experiment path.
 
-Do not treat a green badge as a correction. A correction is a change in
-retriever, context packing, generator policy, or interpretation, locked
-by a test or by an explicit limitation statement.
+Issues are the public queue. `ROADMAP.md` is the bound. A green badge is not a correction of an earliest-failure label.

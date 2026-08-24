@@ -1,12 +1,12 @@
 ---
-name: Validation gap
-about: A property that should be checked, or a check that is too weak
-title: "[validation] "
+name: Stage-attribution gap
+about: A metric that still collapses ranking, packing, and answering
+title: "[check] "
 labels: ["validation"]
 ---
 
 ## Claim that is insufficiently checked
 
-## DGP or identity that would expose the gap
+## Corpus slice that would split the three stages
 
-## Proposed check
+## Proposed test or flag
