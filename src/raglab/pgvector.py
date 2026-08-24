@@ -1,28 +1,9 @@
 """pgvector backend as an interface and a SQL sketch, not a live service.
 
-Problem
-    Production RAG often stores embeddings in Postgres. This laboratory
-    must document that interface without requiring a database in CI.
-Assumptions
-    No server is started. ``add`` and ``search`` raise
-    ``NotImplementedError``. The SQL in ``PGVECTOR_SQL_SKETCH`` is a
-    sketch for reviewers, not a migration that this package runs.
-Why this method
-    An empty stub that pretended to search would hide the bound. A
-    hard interface plus documented SQL makes the bound visible.
-Alternative
-    Testcontainers Postgres. That would make CI depend on Docker and
-    would not change the NumPy exact-search results this lab reports.
-What can go wrong
-    Copying the sketch into production without IVF/HNSW recall tests,
-    index maintenance, or a filter on metadata.
-Independent check
-    A unit test asserts that constructing and calling the backend raises.
-Can conclude
-    The laboratory does not silently depend on Postgres.
-Cannot conclude
-    Query plans, recall of ``<=>`` cosine distance, or operational cost.
-"""
+Production RAG often stores embeddings in Postgres. This laboratory must document that
+interface without requiring a database in CI.
+
+A unit test asserts that constructing and calling the backend raises."""
 
 from __future__ import annotations
 

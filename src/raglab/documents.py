@@ -1,29 +1,9 @@
 """Load the synthetic Helion corpus from disk.
 
-Problem
-    Evaluation needs a fixed document collection and a gold question file
-    whose labels do not change when Python imports the package.
-Assumptions
-    Markdown files live under ``data/corpus/documents/``. Questions are
-    JSON Lines. The corpus is generated here and released as CC0.
-Why this method
-    Files on disk are reviewable. A loader that only constructs strings
-    in RAM would hide the gold labels from anyone inspecting the files.
-Alternative
-    Embed the corpus in Python modules. That couples text edits to code
-    review and makes diff noise worse.
-What can go wrong
-    A missing file, duplicate ``doc_id``, or a question that points at a
-    document that does not exist. The loader raises.
-Independent check
-    Tests load the shipped corpus and check id uniqueness and gold
-    references.
-Can conclude
-    The files parse into ``Document`` and ``Question`` objects.
-Cannot conclude
-    That the corpus resembles any real laboratory protocol. It is
-    invented.
-"""
+Evaluation needs a fixed document collection and a gold question file whose labels do
+not change when Python imports the package.
+
+Tests load the shipped corpus and check id uniqueness and gold references."""
 
 from __future__ import annotations
 

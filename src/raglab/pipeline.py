@@ -1,29 +1,9 @@
 """Wire documents → chunk → embed → index → retrieve → generate → evaluate.
 
-Problem
-    Stage-wise metrics only diagnose a system if the stages are the same
-    objects the experiments actually run.
-Assumptions
-    Default embedder is hashing; default index is exact cosine; default
-    generator is extractive. No HTTP. FAISS and OpenAI are opt-in.
-Why this method
-    One pipeline class with explicit knobs (k, budget, fusion, chunk
-    size) makes the A–F experiments a configuration change, not a fork.
-Alternative
-    A graph framework. That would hide the data flow this lab exists to
-    inspect.
-What can go wrong
-    Encoding the query with a different embedder than the documents.
-    Applying a metadata filter only after fusion. Silently catching
-    import errors and falling back in ways a test cannot see.
-Independent check
-    Tests run a three-document fixture and check provenance ids on the
-    answer.
-Can conclude
-    A fully traced ``RAGResult`` for each question.
-Cannot conclude
-    Production latency or quality under a commercial model.
-"""
+Stage-wise metrics only diagnose a system if the stages are the same objects the
+experiments actually run.
+
+Tests run a three-document fixture and check provenance ids on the answer."""
 
 from __future__ import annotations
 

@@ -1,35 +1,10 @@
 """Generators: extractive, abstaining, prompted, optional OpenAI.
 
-Problem
-    The laboratory must answer from retrieved context without a paid
-    API, and must abstain when evidence is insufficient, conflicting, or
-    an injection attempt.
-Assumptions
-    ``MockGenerator`` is extractive: it copies sentences from context
-    after stripping injection-like sentences. It does not invent numbers.
-    System policy outranks document text.
-Why this method
-    Extractive rules make faithfulness almost mechanical, so a wrong
-    answer with high faithfulness is evidence of a retrieval or context
-    failure. That separation is the estimand.
-Alternative
-    A local causal LM. That would mix generation noise into every
-    experiment and would require a weights file.
-What can go wrong
-    Sentence splitting misses a fact. Conflict detection abstains when
-    two compatible numbers appear (e.g. a temperature and a time).
-    Coverage thresholds that are too high abstain on answerable items.
-Independent check
-    Tests: grounded copy of a gold sentence; abstain on empty context;
-    injection text is not copied; conflict of two incubation recipes
-    abstains.
-Can conclude
-    Whether the extractive policy followed the context and the system
-    rule.
-Cannot conclude
-    How a frontier LLM would behave on the same prompt. Optional
-    OpenAIGenerator is an interface, unused in CI.
-"""
+The laboratory must answer from retrieved context without a paid API, and must abstain
+when evidence is insufficient, conflicting, or an injection attempt.
+
+Tests: grounded copy of a gold sentence; abstain on empty context; injection text is not
+copied; conflict of two incubation recipes abstains."""
 
 from __future__ import annotations
 

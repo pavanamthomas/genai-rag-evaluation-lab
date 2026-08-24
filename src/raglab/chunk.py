@@ -1,34 +1,10 @@
 """Split documents into overlapping windows.
 
-Problem
-    A retriever indexes spans, not files. Chunk size and overlap change
-    recall, precision, and the token budget of the assembled context.
-Assumptions
-    ``chunk_size`` is counted in characters or in whitespace tokens.
-    Overlap is strictly smaller than chunk size. Empty documents yield
-    no chunks.
-Why this method
-    Fixed windows with overlap are the default industrial choice and
-    are easy to ablate. The laboratory exists to measure the trade-off,
-    not to hide it inside a recursive splitter.
-Alternative
-    Sentence packing, semantic splitting, or late chunking. Those move
-    the failure into a model of "semantic boundary" that this lab does
-    not identify.
-What can go wrong
-    Large chunks bury a fact in distractor sentences. Small chunks split
-    a fact across two windows so neither is sufficient. Overlap near
-    ``chunk_size`` duplicates almost the whole window and wastes the
-    context budget.
-Independent check
-    Tests fix a string, vary size and overlap, and check span coverage,
-    overlap length, and monotonicity of chunk count in size.
-Can conclude
-    The windows cover the source and respect the requested geometry.
-Cannot conclude
-    An optimal chunk size for a production corpus. That depends on the
-    query distribution and the embedder, both of which are synthetic here.
-"""
+A retriever indexes spans, not files. Chunk size and overlap change recall, precision,
+and the token budget of the assembled context.
+
+Tests fix a string, vary size and overlap, and check span coverage, overlap length, and
+monotonicity of chunk count in size."""
 
 from __future__ import annotations
 

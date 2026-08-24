@@ -1,33 +1,8 @@
 """Retrieval and answer metrics, kept as separate objects.
 
-Problem
-    A single "RAG score" mixes a missed document with an unfaithful
-    sentence. The laboratory reports Precision@k, Recall@k, MRR, nDCG
-    for retrieval, and correctness, faithfulness, context relevance,
-    unsupported assertion count, plus two failure flags, for answers.
-Assumptions
-    Gold labels are document ids (passage ids). A retrieved chunk hits
-    if its ``doc_id`` or ``passage_id`` is in the gold set. nDCG uses
-    binary relevance. Correctness is token recall of the gold answer
-    in the generated text, with abstention handled separately.
-Why this method
-    Information-retrieval metrics are standard. Answer flags follow the
-    retrieval/context/generation partition in ``docs/failure_taxonomy.md``.
-Alternative
-    LLM-as-judge. That would add a second model and a circularity the
-    laboratory is designed to avoid.
-What can go wrong
-    Binary nDCG ignores graded relevance. Token recall rewards verbose
-    copies. Faithfulness by token coverage under-calls paraphrase.
-Independent check
-    Tiny fixtures with a unique gold id and a known ranking.
-Can conclude
-    Whether gold was retrieved, whether the answer was supported by the
-    packed context, and which stage failed first.
-Cannot conclude
-    Human preference, factuality against the world, or that hashing
-    retrieval equals a production dense retriever.
-"""
+A single "RAG score" mixes a missed document with an unfaithful sentence. The laboratory
+reports Precision@k, Recall@k, MRR, nDCG for retrieval, and correctness, faithfulness,
+context relevance, unsupported assertion count, plus two failure flags, for answers."""
 
 from __future__ import annotations
 

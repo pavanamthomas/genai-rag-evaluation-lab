@@ -1,31 +1,10 @@
 """Assemble a generator context under a token budget.
 
-Problem
-    Retrieval returns more text than a generator is allowed to see.
-    Truncation can drop the gold passage after a successful retrieval.
-    That is a context-construction failure, not a retrieval failure.
-Assumptions
-    Token counts are whitespace splits. This is a budget proxy, not a
-    model tokenizer. Citation slots are inserted around each kept chunk.
-Why this method
-    Explicit budgets and orderings (retrieval rank, reverse rank, score)
-    make experiment B a controlled ablation. Hidden truncation inside a
-    framework would mix this failure with generation.
-Alternative
-    Packing by a real tokenizer, or compression by a summariser. Both
-    add a model and change the estimand.
-What can go wrong
-    Leading with the top hit wastes the budget on a distractor. Reverse
-    order can keep a gold passage that was ranked last in a large k.
-    Citation formats that the generator ignores.
-Independent check
-    Tests fix hits and a budget and check which chunk ids survive, and
-    that dropped ids are recorded.
-Can conclude
-    The packed string respects the budget and preserves provenance ids.
-Cannot conclude
-    An optimal packing for a paid LLM. The generator here is extractive.
-"""
+Retrieval returns more text than a generator is allowed to see. Truncation can drop the
+gold passage after a successful retrieval.
+
+Tests fix hits and a budget and check which chunk ids survive, and that dropped ids are
+recorded."""
 
 from __future__ import annotations
 

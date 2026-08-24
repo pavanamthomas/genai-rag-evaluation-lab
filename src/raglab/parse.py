@@ -1,26 +1,9 @@
 """Parse short Markdown laboratory notes into ``Document`` objects.
 
-Problem
-    Chunking and retrieval need plain text plus a small metadata map.
-    The corpus is Markdown with optional YAML-like front matter.
-Assumptions
-    Front matter, if present, is a ``---`` block of ``key: value`` lines.
-    No nested YAML. The body is the remainder of the file.
-Why this method
-    A ten-line parser avoids a YAML dependency and keeps CI offline.
-Alternative
-    ``python-frontmatter`` or a full Markdown AST. Unnecessary for this
-    synthetic corpus.
-What can go wrong
-    A missing closing fence, or a ``doc_id`` that disagrees with the
-    filename. The parser raises rather than silently renaming.
-Independent check
-    Tests parse a fixture string with front matter and without.
-Can conclude
-    The shipped files become ``Document`` records.
-Cannot conclude
-    That HTML, LaTeX, or PDF parsing would behave the same.
-"""
+Chunking and retrieval need plain text plus a small metadata map. The corpus is Markdown
+with optional YAML-like front matter.
+
+Tests parse a fixture string with front matter and without."""
 
 from __future__ import annotations
 

@@ -1,30 +1,7 @@
 """Embedders: a protocol and offline implementations.
 
-Problem
-    Retrieval needs a map from text to vectors. The laboratory must run
-    without network calls and without a paid API.
-Assumptions
-    ``encode`` returns a float array of shape ``(n_texts, dim)``. Row
-    order matches input order. No implementation here is a trained
-    semantic model unless an optional OpenAI backend is configured.
-Why this method
-    A hashing trick (signed n-gram hashes) is deterministic, has no
-    weights file, and still makes lexically similar strings closer in
-    cosine. That is enough to study ranking failures.
-Alternative
-    A local sentence-transformer. That would add a multi-hundred-MB
-    download and would still not identify "true semantics."
-What can go wrong
-    Hash collisions; vocabulary mismatch between query and document;
-    treating hashing cosine as a human similarity judgement.
-Independent check
-    Identical strings produce identical vectors. Unit-normalized cosine
-    equals the inner product. IdentityEmbedder round-trips test vectors.
-Can conclude
-    Ranking under this embedder is reproducible.
-Cannot conclude
-    That a production embedding model would rank the same documents.
-"""
+Retrieval needs a map from text to vectors. The laboratory must run without network
+calls and without a paid API."""
 
 from __future__ import annotations
 

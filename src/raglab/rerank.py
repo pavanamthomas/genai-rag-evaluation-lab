@@ -1,32 +1,10 @@
 """Rerank a retrieved set with a cheap cross-scorer.
 
-Problem
-    First-stage retrieval maximises a query–chunk embedding or a lexical
-    score independently of the other retrieved neighbours. A second stage
-    can reorder a shortlist using a query–chunk comparison that is too
-    expensive to run on the whole corpus.
-Assumptions
-    The cross-scorer here is query-token coverage of the chunk, not a
-    transformer. It only sees the retrieved set.
-Why this method
-    A lexical cross-score is transparent. It shows when reranking helps
-    and when it cements a near-duplicate distractor that already shares
-    query language.
-Alternative
-    A cross-encoder. That would require weights and would make the
-    rerank scores opaque.
-What can go wrong
-    Reranking by query overlap rewards passages that paraphrase the
-    question, including adversarial near-duplicates written to do that
-    on purpose.
-Independent check
-    Tests start from a known shortlist and check the new order.
-Can conclude
-    The shortlist was reordered by the stated scorer.
-Cannot conclude
-    That reranking raises answer correctness. Experiment D exists
-    because a distractor can gain from this scorer.
-"""
+First-stage retrieval maximises a query–chunk embedding or a lexical score independently
+of the other retrieved neighbours. A second stage can reorder a shortlist using a
+query–chunk comparison that is too expensive to run on the whole corpus.
+
+Tests start from a known shortlist and check the new order."""
 
 from __future__ import annotations
 

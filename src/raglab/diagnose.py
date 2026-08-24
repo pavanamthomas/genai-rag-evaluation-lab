@@ -1,31 +1,7 @@
 """Diagnose a RAG result by walking backward from the answer.
 
-Problem
-    A wrong string is not a diagnosis. The laboratory names the earliest
-    stage whose output already made a correct final answer impossible.
-Assumptions
-    Stages are ordered retrieval → context packing → generation.
-    If gold never appears in the retrieved set, later stages cannot
-    recover it except by hallucination, which is scored separately.
-Why this method
-    Explicit flags on ``AnswerScores`` plus this trace object keep the
-    flagship write-up generated from code rather than from memory.
-Alternative
-    A single severity label. That would collapse the partition this
-    repository exists to keep.
-What can go wrong
-    Defining "earliest" differently (e.g. blaming generation for a
-    faithful copy of a distractor). The rule is written in
-    ``docs/failure_taxonomy.md``.
-Independent check
-    Experiment D produces a retrieval-earliest trace on the incubation
-    distractor question. Experiment E produces none when the system
-    abstains on an unanswerable item.
-Can conclude
-    Which named stage failed first on this trace.
-Cannot conclude
-    A causal claim about a production stack.
-"""
+A wrong string is not a diagnosis. The laboratory names the earliest stage whose output
+already made a correct final answer impossible."""
 
 from __future__ import annotations
 

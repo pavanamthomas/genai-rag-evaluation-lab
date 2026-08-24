@@ -1,34 +1,10 @@
 """Retrieve chunks by vector, lexical overlap, or hybrid fusion.
 
-Problem
-    A RAG system can fail at retrieval while generation is faithful to
-    the wrong context. The laboratory needs several retrievers that
-    share an output type so experiments can hold the generator fixed.
-Assumptions
-    Vector search uses the index metric (default cosine on L2-normalised
-    vectors). Lexical search uses Jaccard overlap on the laboratory
-    tokenizer. Hybrid fusion is either reciprocal rank fusion (RRF) or
-    min-max weighted scores.
-Why this method
-    RRF (Cormack, Clarke, Buettcher 2009) combines rankings without
-    requiring that cosine and Jaccard share a scale. Weighted fusion is
-    offered as a contrast and needs explicit score calibration.
-Alternative
-    Learned sparse retrievers, ColBERT, or a cross-encoder as the first
-    stage. Those need weights and would hide the fusion arithmetic.
-What can go wrong
-    RRF with a large ``k`` flattens distinctions on tiny corpora.
-    Weighted fusion can let one score dominate if ranges differ.
-    Metadata filters applied only to one arm of a hybrid search.
-Independent check
-    Tests with IdentityEmbedder pin ranks. A fusion test checks that a
-    document ranked first by both arms stays first under RRF.
-Can conclude
-    Rankings under the stated similarity and fusion rule.
-Cannot conclude
-    That hybrid search is uniformly better. Experiment A exists because
-    that claim is empirical even on this toy corpus.
-"""
+A RAG system can fail at retrieval while generation is faithful to the wrong context.
+The laboratory needs several retrievers that share an output type so experiments can
+hold the generator fixed.
+
+Tests with IdentityEmbedder pin ranks."""
 
 from __future__ import annotations
 

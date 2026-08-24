@@ -1,28 +1,9 @@
 """Tokenisation and light lexical overlap used by retrieval and generation.
 
-Problem
-    Lexical retrieval, reranking, and extractive answering need the same
-    token definition so scores are comparable.
-Assumptions
-    Tokens are lowercase alphanumeric runs. Decimal numbers such as 7.4
-    stay one token. This is not a subword tokenizer and is not a model
-    of English morphology.
-Why this method
-    A single regex keeps the laboratory free of tokenizer downloads and
-    of network calls.
-Alternative
-    A WordPiece or byte-pair tokenizer. That would couple the lab to a
-    vocabulary file and would not change the evaluation logic.
-What can go wrong
-    Chemical formulae, units, and hyphenation are split clumsily.
-    Overlap scores then understate true lexical match.
-Independent check
-    Tests pin token lists for short strings with numbers and units.
-Can conclude
-    Overlap is well-defined on this tokenisation.
-Cannot conclude
-    That the score equals BM25, TF-IDF, or a neural lexical model.
-"""
+Lexical retrieval, reranking, and extractive answering need the same token definition so
+scores are comparable.
+
+Tests pin token lists for short strings with numbers and units."""
 
 from __future__ import annotations
 

@@ -9,7 +9,7 @@ limitation, a failed specification, or a tighter check.
 2. If the claim is numerical, add a test that fails on `main` before the
    change and passes after.
 3. Keep commits narrow. Do not bundle formatting with a scientific change.
-4. Do not add generator comments, co-author trailers, or editor metadata.
+4. Comment invariants and failure risks, not obvious syntax.
 5. Do not add paid-API calls to the default path. Do not add LangChain as
    the core retrieval stack. Do not start a database in CI.
 
