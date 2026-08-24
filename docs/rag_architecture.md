@@ -22,9 +22,10 @@ documents → parse → chunk → embed → index → retrieve
 | Generate | `GeneratedAnswer` | extractive `MockGenerator`; may abstain |
 | Evaluate | `RetrievalScores` + `AnswerScores` | never collapsed to one number |
 
-Optional backends (`FaissIndex`, `PgVectorIndex`, `OpenAIEmbedder`,
-`OpenAIGenerator`) exist as interfaces. CI does not import FAISS, does
-not start Postgres, and does not call OpenAI.
+The default pipeline still uses `NumpyExactIndex`. CI additionally
+imports FAISS and checks `FaissIndex` against that NumPy path. Postgres
+is not started. OpenAI is not called. `PgVectorIndex` remains an
+unimplemented interface.
 
 ## What is identified
 

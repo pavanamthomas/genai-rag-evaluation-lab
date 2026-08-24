@@ -31,9 +31,12 @@ as a contrast; it is identified only after calibration.
 
 ## FAISS
 
-`FaissIndex` wraps `IndexFlatIP` if `import faiss` succeeds. CI does not
-install FAISS. Approximate indexes (IVF, HNSW) would add a recall failure
-this lab does not currently measure.
+`FaissIndex` wraps exact `IndexFlatIP` after the same L2 normalisation
+used by `NumpyExactIndex`. CI installs the `faiss` extra and runs
+`tests/test_faiss_parity.py`. That check is ranking and score parity on
+deterministic fixtures. It is not a claim that FAISS is a vector
+database, and it does not evaluate approximate indexes (IVF, HNSW),
+which would add a recall failure this lab does not currently measure.
 
 ## pgvector
 

@@ -59,8 +59,10 @@ rank 2). nDCG@k = 0.631. Precision@k = 0.200.
 
 Default windows are 240 characters with overlap 40. Both notes survive
 as short chunks. The ranking error is a similarity artefact, not a
-split-span artefact. The index is exact cosine. There is no FAISS
-approximation and no pgvector server in this trace.
+split-span artefact. This write-up uses the default NumPy exact-cosine
+index. FAISS `IndexFlatIP` is a separate CI parity path
+(`tests/test_faiss_parity.py`); it is not the retriever here. There is
+no approximate FAISS index and no pgvector server in this trace.
 
 ## Earliest failure
 

@@ -37,6 +37,7 @@ empty, before any network call.
 ## Third-party code
 
 The default path depends on NumPy, pandas, matplotlib, and pytest under
-their licences. FAISS and the OpenAI client are optional extras and are
-not imported by tests. This repository does not copy textbook prose or
-copyrighted assay inserts into `docs/` or `data/`.
+their licences. CI installs the FAISS extra and imports it in the parity
+tests. The OpenAI client remains optional and is not imported by tests.
+This repository does not copy textbook prose or copyrighted assay inserts
+into `docs/` or `data/`.

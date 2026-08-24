@@ -4,8 +4,9 @@ This package is not a chatbot. It indexes a synthetic Helion assay
 corpus with transparent NumPy retrieval, answers extractively, and
 reports retrieval metrics and answer-level scores as distinct objects.
 
-Nothing here is an evaluation of a commercial model. Optional OpenAI
-and FAISS backends exist as interfaces and are unused in CI.
+Nothing here is an evaluation of a commercial model. Exact FAISS
+``IndexFlatIP`` is compared with NumPy in CI. Optional OpenAI classes
+and pgvector remain unused there.
 """
 
 from raglab.chunk import chunk_documents, chunk_text
