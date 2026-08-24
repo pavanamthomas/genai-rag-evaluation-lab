@@ -1,30 +1,10 @@
-"""Vector indexes: exact cosine/dot in NumPy, optional FAISS, pgvector sketch.
+"""Vector indexes used by the retrieval evaluation laboratory.
 
-Problem
-    After embedding, the laboratory must retrieve nearest neighbours.
-    CI cannot depend on FAISS or on a running database.
-Assumptions
-    ``metric='cosine'`` L2-normalises stored and query vectors, then uses
-    the inner product. ``metric='dot'`` uses the raw inner product.
-    Cosine and dot disagree when vectors are unnormalised.
-Why this method
-    Exact NumPy search is inspectable. For a corpus of tens of chunks it
-    is also the right algorithm. Approximate indexes change recall in
-    ways this lab would then have to identify separately.
-Alternative
-    FAISS IVF/HNSW, or pgvector on Postgres. Both are behind interfaces.
-    CI does not import them.
-What can go wrong
-    Forgetting to normalise and then quoting "cosine." Mixing cosine
-    scores with unnormalised dot scores in a hybrid fusion.
-Independent check
-    Tests construct two unnormalised vectors where cosine rank ≠ dot
-    rank. Tests check that cosine on unit vectors equals the inner
-    product.
-Can conclude
-    Ranking under the stated metric on the stored matrix.
-Cannot conclude
-    That an approximate index would return the same neighbours.
+The default path is exact NumPy cosine so every ranking can be reconstructed
+without an external service.  ``FaissIndex`` is a second executable engine,
+not a claim that approximate retrieval has been validated: it deliberately
+uses ``IndexFlatIP`` so parity with exact cosine can be tested on deterministic
+fixtures.  A future approximate index would need its own recall analysis.
 """
 
 from __future__ import annotations
@@ -53,12 +33,7 @@ class Index(Protocol):
 
 
 class NumpyExactIndex:
-    """Brute-force search over a dense matrix.
-
-    Cosine is implemented as inner product after L2 normalisation.
-    That identity is the reason the default metric is named cosine
-    rather than "angular distance."
-    """
+    """Brute-force search over a dense matrix."""
 
     def __init__(self, metric: str = "cosine") -> None:
         if metric not in {"cosine", "dot"}:
@@ -99,9 +74,7 @@ class NumpyExactIndex:
             raise ValueError("query dimension does not match the index")
         if self.metric == "cosine":
             q = _l2_normalize_vec(q)
-            scores = self.vectors @ q
-        else:
-            scores = self.vectors @ q
+        scores = self.vectors @ q
         if metadata_filter is not None:
             mask = np.array([metadata_filter(dict(c.metadata)) for c in self.chunks], dtype=bool)
             scores = np.where(mask, scores, -np.inf)
@@ -109,23 +82,36 @@ class NumpyExactIndex:
 
 
 class FaissIndex:
-    """Optional FAISS wrapper. Import is local; CI does not require FAISS."""
+    """Exact FAISS inner-product index used as an independent retrieval engine.
+
+    Cosine search L2-normalises both stored vectors and the query before using
+    ``IndexFlatIP``.  ``IndexFlatIP`` is intentionally exact: this class tests
+    implementation parity with the NumPy engine.  It does not make claims about
+    IVF/HNSW recall, latency, persistence, or production vector databases.
+    """
 
     def __init__(self, dim: int, metric: str = "cosine") -> None:
+        if dim <= 0:
+            raise ValueError("dim must be positive")
         try:
             import faiss  # type: ignore[import-not-found]
         except ImportError as exc:
-            raise ImportError("faiss is optional and is not required for CI") from exc
+            raise ImportError("install raglab[faiss] to use FaissIndex") from exc
         if metric not in {"cosine", "dot"}:
             raise ValueError("metric must be 'cosine' or 'dot'")
+        self.dim = dim
         self.metric = metric
-        self._faiss = faiss
         self._index = faiss.IndexFlatIP(dim)
         self.chunks: list[Chunk] = []
-        self._raw: list[NDArray[np.float64]] = []
 
     def add(self, vectors: NDArray[np.float64], chunks: Sequence[Chunk]) -> None:
         matrix = np.asarray(vectors, dtype=np.float32)
+        if matrix.ndim != 2:
+            raise ValueError("vectors must be 2-dimensional")
+        if matrix.shape[0] != len(chunks):
+            raise ValueError("vectors and chunks must have the same length")
+        if matrix.shape[1] != self.dim:
+            raise ValueError("vector dimension mismatch")
         if self.metric == "cosine":
             matrix = _l2_normalize_rows(matrix.astype(np.float64)).astype(np.float32)
         self._index.add(matrix)
@@ -137,28 +123,38 @@ class FaissIndex:
         k: int,
         metadata_filter: MetadataFilter | None = None,
     ) -> list[Hit]:
-        q = np.asarray(query, dtype=np.float32).reshape(1, -1)
+        if k <= 0:
+            raise ValueError("k must be positive")
+        if not self.chunks:
+            return []
+        q = np.asarray(query, dtype=np.float32).reshape(-1)
+        if q.shape[0] != self.dim:
+            raise ValueError("query dimension does not match the index")
         if self.metric == "cosine":
-            q = _l2_normalize_rows(q.astype(np.float64)).astype(np.float32)
-        scores, indices = self._index.search(q, min(k * 8, max(len(self.chunks), 1)))
+            q = _l2_normalize_vec(q.astype(np.float64)).astype(np.float32)
+
+        # IndexFlatIP is exact.  With a metadata filter we request every row so
+        # a sparse filter cannot hide an eligible neighbour beyond an arbitrary
+        # oversampling factor.
+        search_k = len(self.chunks) if metadata_filter is not None else min(k, len(self.chunks))
+        scores, indices = self._index.search(q.reshape(1, -1), search_k)
+
         hits: list[Hit] = []
-        rank = 0
         for score, idx in zip(scores[0], indices[0], strict=True):
             if idx < 0:
                 continue
             chunk = self.chunks[int(idx)]
             if metadata_filter is not None and not metadata_filter(dict(chunk.metadata)):
                 continue
-            rank += 1
             hits.append(
                 Hit(
                     chunk_id=chunk.chunk_id,
                     doc_id=chunk.doc_id,
                     text=chunk.text,
                     score=float(score),
-                    rank=rank,
+                    rank=len(hits) + 1,
                     metadata=chunk.metadata,
-                    source="faiss",
+                    source="faiss-flat-ip",
                 )
             )
             if len(hits) >= k:
@@ -171,13 +167,10 @@ def _topk_hits(chunks: Sequence[Chunk], scores: NDArray[np.float64], *, k: int, 
     take = min(k, n)
     if take <= 0:
         return []
-    # argpartition then sort the slice so ranks are score-descending.
     finite = np.isfinite(scores)
     if not np.any(finite):
         return []
     eligible = np.where(finite)[0]
-    if eligible.size == 0:
-        return []
     take = min(k, eligible.size)
     local = eligible[np.argpartition(scores[eligible], -take)[-take:]]
     ordered = local[np.argsort(scores[local])[::-1]]
