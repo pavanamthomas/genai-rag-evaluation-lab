@@ -5,6 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+faiss = pytest.importorskip("faiss")
+
 from raglab.index import FaissIndex, NumpyExactIndex
 from raglab.types import Chunk
 
